@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>随机旅行生成器 🎲</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 顶部导航 -->
+<header class="header">
+  <h1 class="logo">🎲 随机旅行</h1>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="home">抽取</button>
+    <button class="nav-tab" data-tab="wishlist">心愿单</button>
+    <button class="nav-tab" data-tab="history">历史</button>
+  </nav>
+</header>
+
+<!-- 主页：抽取 -->
+<main id="page-home" class="page active">
+  <!-- 筛选区 -->
+  <section class="filter-section">
+    <div class="filter-row">
+      <div class="scope-toggle">
+        <button class="scope-btn active" data-scope="domestic">🇨🇳 国内</button>
+        <button class="scope-btn" data-scope="international">🌍 国外</button>
+      </div>
+      <button class="filter-reset-btn" onclick="resetFilters()">重置筛选</button>
+    </div>
+
+    <!-- 区域 -->
+    <div class="filter-group">
+      <div class="filter-label">区域</div>
+      <div class="filter-tags" id="region-tags"></div>
+    </div>
+
+    <!-- 预算 -->
+    <div class="filter-group">
+      <div class="filter-label">预算</div>
+      <div class="filter-tags" id="budget-tags">
+        <button class="filter-tag" data-budget="穷游">💰 穷游</button>
+        <button class="filter-tag" data-budget="经济">💵 经济</button>
+        <button class="filter-tag" data-budget="舒适">💎 舒适</button>
+        <button class="filter-tag" data-budget="轻奢">👑 轻奢</button>
+      </div>
+    </div>
+
+    <!-- 旅行类型 -->
+    <div class="filter-group">
+      <div class="filter-label">旅行类型</div>
+      <div class="filter-tags" id="type-tags"></div>
+    </div>
+
+    <!-- 出行天数 -->
+    <div class="filter-group">
+      <div class="filter-label">出行天数</div>
+      <div class="filter-tags" id="days-tags"></div>
+    </div>
+  </section>
+
+  <!-- 抽取按钮区 -->
+  <section class="action-section">
+    <button class="draw-btn" id="draw-btn" onclick="drawRandom()">
+      <span class="draw-icon">🎰</span>
+      <span class="draw-text">随机出发</span>
+    </button>
+    <div class="pool-info" id="pool-info">候选池：0 个城市</div>
+  </section>
+
+  <!-- 结果展示 -->
+  <section id="result-section" class="result-section hidden">
+    <div class="result-card" id="result-card">
+      <!-- 动态填充 -->
+    </div>
+    <div class="result-actions">
+      <button class="action-btn" onclick="drawRandom()">🔄 再来一个</button>
+      <button class="action-btn" onclick="copyResult()">📋 复制攻略</button>
+      <button class="action-btn" onclick="toggleWishlist()">❤️ 收藏</button>
+      <button class="action-btn" onclick="searchCity()">🔍 搜索城市</button>
+    </div>
+  </section>
+</main>
+
+<!-- 心愿单页 -->
+<main id="page-wishlist" class="page">
+  <section class="list-section">
+    <div class="list-header">
+      <h2>❤️ 心愿单</h2>
+      <button class="clear-btn" onclick="clearWishlist()">清空</button>
+    </div>
+    <div id="wishlist-content" class="list-content"></div>
+  </section>
+</main>
+
+<!-- 历史页 -->
+<main id="page-history" class="page">
+  <section class="list-section">
+    <div class="list-header">
+      <h2>📜 抽取历史</h2>
+      <button class="clear-btn" onclick="clearHistory()">清空</button>
+    </div>
+    <div id="history-content" class="list-content"></div>
+  </section>
+</main>
+
+<!-- 搜索弹窗 -->
+<div id="search-modal" class="modal hidden">
+  <div class="modal-overlay" onclick="closeSearch()"></div>
+  <div class="modal-body">
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="搜索城市名称..." oninput="onSearchInput()">
+      <button class="close-btn" onclick="closeSearch()">✕</button>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
